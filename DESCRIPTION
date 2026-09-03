@@ -1,6 +1,6 @@
 Package: biol202
 Title: Tutorials and Datasets for BIOL 202: Introduction to Biostatistics
-Version: 0.0.0.9000
+Version: 2026.1
 Authors@R: 
     person("Jason", "Pither", , "pitherj@gmail.com", role = c("aut", "cre"))
 Description: Course materials for BIOL 202 (Introduction to Biostatistics)

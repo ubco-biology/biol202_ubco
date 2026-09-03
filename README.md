@@ -20,11 +20,15 @@ second downloads and installs the course package.
 
 ```r
 install.packages("remotes")
-remotes::install_github("ubco-biology/biol202_ubco")
+remotes::install_github("ubco-biology/biol202_ubco@v2026.1")
 ```
 
 This takes several minutes the first time, because it also installs every other package
 the course needs. You only do it once.
+
+The `@v2026.1` pins you to the exact version tagged for this term, so everyone in the
+course is running identical package versions — see [Releasing for a
+term](#releasing-for-a-term) below.
 
 ### Use it
 
@@ -225,8 +229,7 @@ dataset's `@source` field in the help pages.
 ## How to cite
 
 > Pither, J. (2026). *biol202: Teaching Datasets for BIOL 202, Introduction to
-> Biostatistics* [R package]. UBC Okanagan.
-> https://github.com/ubco-biology/biol202_ubco
+> Biostatistics* [R package]. Version 2026.1. UBC Okanagan.
+> https://github.com/ubco-biology/biol202_ubco/releases/tag/v2026.1
 
-[TODO: add the version tag once the first term release is cut, and a Zenodo DOI if the
-package is archived for citation.]
+[TODO: add a Zenodo DOI if the package is archived for citation.]
