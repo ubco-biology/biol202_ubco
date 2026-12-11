@@ -1,3 +1,19 @@
+# biol202 2026.1.1
+
+Patch release for WT1 2026, made mid-term. No datasets changed.
+
+* `epitools` was removed from CRAN on 30 November 2026 because it was no longer
+  maintained. A plain install of `biol202` would therefore fail, because R could
+  no longer find `epitools` on CRAN.
+* `DESCRIPTION` now has a `Remotes` field that tells `remotes::install_github()`
+  to install `epitools` 0.5-10.1 (its last released version) directly from the
+  CRAN archive:
+  <https://cran.r-project.org/src/contrib/Archive/epitools/epitools_0.5-10.1.tar.gz>.
+  This is the same version students have used all term, so results are
+  unchanged.
+* Students who already installed `biol202` this term do not need to do
+  anything: their copy of `epitools` still works.
+
 # biol202 2026.1
 
 Initial tagged release. Used for BIOL 202 at UBC Okanagan, WT1 2026 (Fall term).

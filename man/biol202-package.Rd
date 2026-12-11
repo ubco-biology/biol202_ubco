@@ -32,6 +32,12 @@ the install line and the library line do not match, and that is expected:
 
 Installing \code{biol202} also installs every other package used in the course, so
 there is nothing else to install.
+
+Install with \code{remotes::install_github()}, not \code{install.packages()}. One course
+package, \code{epitools}, was removed from CRAN on 30 November 2026. The package's
+\code{DESCRIPTION} file has a \code{Remotes} field telling \code{remotes::install_github()}
+to fetch \code{epitools} 0.5-10.1 from the CRAN archive instead;
+\code{install.packages()} ignores that field and would fail.
 }
 
 \section{Loading packages in this course}{

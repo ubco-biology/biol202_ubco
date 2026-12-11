@@ -20,15 +20,23 @@ second downloads and installs the course package.
 
 ```r
 install.packages("remotes")
-remotes::install_github("ubco-biology/biol202_ubco@v2026.1")
+remotes::install_github("ubco-biology/biol202_ubco@v2026.1.1")
 ```
 
 This takes several minutes the first time, because it also installs every other package
 the course needs. You only do it once.
 
-The `@v2026.1` pins you to the exact version tagged for this term, so everyone in the
+The `@v2026.1.1` pins you to the exact version tagged for this term, so everyone in the
 course is running identical package versions — see [Releasing for a
 term](#releasing-for-a-term) below.
+
+> **Already installed `biol202` earlier this term?** You do not need to reinstall.
+> Version 2026.1.1 only changes *where* one supporting package (`epitools`) is
+> downloaded from — see [Packages no longer on CRAN](#packages-no-longer-on-cran).
+
+> **Use `remotes::install_github()`, not `install.packages()`.** One course package,
+> `epitools`, has been removed from CRAN. `remotes::install_github()` knows where to
+> fetch it from; `install.packages()` does not, and will fail.
 
 ### Use it
 
@@ -165,6 +173,38 @@ them being installed; moving them to `Depends` would attach them all on
 `library(biol202)`, contradicting the load-packages-individually convention taught all
 term. See `?biol202` for the full rationale.
 
+### Packages no longer on CRAN
+
+CRAN removes packages whose authors stop maintaining them. When that happens to a
+package in `Imports`, a fresh install of `biol202` fails, because R looks for the
+package on CRAN and cannot find it.
+
+The fix is the `Remotes` field in `DESCRIPTION`. It tells `remotes::install_github()`
+to fetch that package from a specific web address instead of from CRAN:
+
+```
+Remotes:
+    url::https://cran.r-project.org/src/contrib/Archive/epitools/epitools_0.5-10.1.tar.gz
+```
+
+The package stays listed in `Imports` as before; `Remotes` only changes where it is
+downloaded from. CRAN keeps every old version of every package in its archive, at
+`https://cran.r-project.org/src/contrib/Archive/<package>/`, so pointing at the last
+released version there gives students exactly the code they would have had before
+the removal.
+
+| Package | Removed from CRAN | Version installed | Source |
+|---|---|---|---|
+| `epitools` | 30 November 2026 | 0.5-10.1 | CRAN archive (see `Remotes` in `DESCRIPTION`) |
+
+Two consequences to be aware of:
+
+- `install.packages()` ignores `Remotes`. Students must install with
+  `remotes::install_github()` (or `pak::pak()`, which also reads it).
+- An archived package receives no further fixes. If a future version of R breaks it,
+  the course will need to replace it. Each September, check whether it has returned to
+  CRAN (then delete the `Remotes` entry) or whether a replacement is needed.
+
 ### Project structure
 
 ```
@@ -198,6 +238,9 @@ git push origin v2026.1
 Students then install the pinned version with
 `remotes::install_github("ubco-biology/biol202_ubco@v2026.1")`.
 
+A fix made mid-term gets a third number rather than a new term number — for example
+`v2026.1.1` — so it is clearly still the WT1 2026 release, with a patch.
+
 ---
 
 ## System requirements
@@ -229,7 +272,7 @@ dataset's `@source` field in the help pages.
 ## How to cite
 
 > Pither, J. (2026). *biol202: Teaching Datasets for BIOL 202, Introduction to
-> Biostatistics* [R package]. Version 2026.1. UBC Okanagan.
-> https://github.com/ubco-biology/biol202_ubco/releases/tag/v2026.1
+> Biostatistics* [R package]. Version 2026.1.1. UBC Okanagan.
+> https://github.com/ubco-biology/biol202_ubco/releases/tag/v2026.1.1
 
 [TODO: add a Zenodo DOI if the package is archived for citation.]

@@ -1,6 +1,6 @@
 Package: biol202
 Title: Tutorials and Datasets for BIOL 202: Introduction to Biostatistics
-Version: 2026.1
+Version: 2026.1.1
 Authors@R: 
     person("Jason", "Pither", , "pitherj@gmail.com", role = c("aut", "cre"))
 Description: Course materials for BIOL 202 (Introduction to Biostatistics)
@@ -38,4 +38,6 @@ Depends:
 LazyData: true
 Suggests: 
     testthat (>= 3.0.0)
+Remotes: 
+    url::https://cran.r-project.org/src/contrib/Archive/epitools/epitools_0.5-10.1.tar.gz
 Config/testthat/edition: 3

@@ -27,6 +27,12 @@
 #' Installing `biol202` also installs every other package used in the course, so
 #' there is nothing else to install.
 #'
+#' Install with `remotes::install_github()`, not `install.packages()`. One course
+#' package, `epitools`, was removed from CRAN on 30 November 2026. The package's
+#' `DESCRIPTION` file has a `Remotes` field telling `remotes::install_github()`
+#' to fetch `epitools` 0.5-10.1 from the CRAN archive instead;
+#' `install.packages()` ignores that field and would fail.
+#'
 #' @section Loading packages in this course:
 #' The tutorials load the individual packages they use, rather than loading
 #' `tidyverse` as a whole:
